@@ -5,7 +5,7 @@ rol: Geliştirici
 yigin: [SvelteKit, Svelte 5, mdsvex, Tailwind CSS, daisyUI, Cloudflare Workers]
 yil: 2026
 durum: yayinda
-baglantilar: { canli: "https://hedefmks.com" }
+baglantilar: { kaynak: "https://github.com/isrky/fosfor-public", canli: "https://hedefmks.com" }
 one_cikan: true
 sira: 4
 ---
@@ -47,4 +47,4 @@ Sunucu tarafında veritabanı yok. Öğrencinin ilerlemesi tarayıcıda tutuluyo
 
 ## Durum
 
-Seyyah hedefmks.com'da yayında; sitenin teşekkürler sayfasında geliştiriciler arasında adım geçiyor. fosfor'un ana dalını ayrı, herkese açık bir depo olarak yayımlamayı planlıyorum.
+Seyyah hedefmks.com'da yayında ve sitenin teşekkürler sayfasında geliştiriciler arasında adım geçiyor. Genel fosfor altyapısının kaynak kodu GitHub'da açık. Seyyah'a özgü içerik ise ayrı, kapalı bir dalda duruyor.

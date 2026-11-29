@@ -5,7 +5,7 @@ rol: Tek geliştirici
 yigin: [Node.js, TypeScript, Fastify, PostgreSQL, PostGIS, Redis, GraphHopper]
 yil: 2026
 durum: arsiv
-baglantilar: {}
+baglantilar: { kaynak: "https://github.com/isrky/ulasim-route-api" }
 sira: 6
 ---
 
@@ -38,4 +38,4 @@ Yürüme süreleri OpenStreetMap verisiyle çalışan GraphHopper'dan geliyor. G
 
 TypeScript sıkı modda, istek ve yanıt şemaları TypeBox ile tanımlı ve aynı şemalardan OpenAPI belgesi üretiliyor. Vitest ile yazılmış 66 birim testi algoritmayı, grafik kurulumunu ve süre tahminini kapsıyor.
 
-Mart 2026'da kişisel proje olarak yazdım. Kaynak kod özel bir depoda duruyor.
+Mart 2026'da kişisel proje olarak yazdım. Kaynak kodu GitHub'da açık.
