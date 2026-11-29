@@ -5,7 +5,8 @@ rol: Kurucu geliştirici (Arif ile birlikte)
 yigin: [Go, Bun, SvelteKit, PostgreSQL, TimescaleDB, Drizzle, Docker]
 yil: 2026
 durum: devam
-baglantilar: {}
+baglantilar:
+  kaynak: https://github.com/isrky/smartboard-fleet-management
 one_cikan: true
 sira: 1
 ---
