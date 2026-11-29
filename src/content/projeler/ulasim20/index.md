@@ -25,7 +25,7 @@ sira: 3
 
 Resmî portaldan bağımsız, kamuya açık verilerle çalışan bir ulaşım uygulaması. Canlı otobüs takibi, durak ve hat bilgisi, aktarmalı yolculuk planlama, kart bakiyesi sorgulama ve nöbetçi eczaneler aynı yerde. Web sürümü Cloudflare üzerinde yayında. Aynı kod tabanı Capacitor ile Android uygulamasına da paketleniyor.
 
-<Sekil src="https://gorsel.isrky.com/projeler/ulasim20/ulasim20-ekranlar-8593bf4f.jpg" alt="ulasim20.com'dan iki ekran: solda hat ve durak arama kutusuyla ana sayfa, sağda 320 numaralı hattın 46 duraklık listesi ve sıradaki kalkış saati" altyazi="ulasim20.com'un ana sayfası ve 320 numaralı hattın durak listesi." />
+<Sekil src="https://gorsel.isrky.com/projeler/ulasim20/ulasim20-mobil-ef0d23c8.jpg" alt="ulasim20.com'un telefondaki üç ekranı: hat ve durak arama kutusuyla ana sayfa, Kampüs'ten Bayramyeri Meydanı'na aktarmasız bir rota ve 320 numaralı hattın durak listesi" altyazi="Telefonda ana sayfa, yolculuk planlama ve 320 numaralı hattın durakları." />
 
 ## Nasıl kurulu?
 
