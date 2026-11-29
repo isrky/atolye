@@ -86,13 +86,31 @@ Gövde yerleşimi `src/lib/markdown/ZenDuzen.svelte`, kabuk `src/lib/zen/Kabuk.s
 
 Fotoğraflar depoda durmaz: özgün dosya Cloudflare R2'de (`gorsel.isrky.com`) durur, küçük boyutları ve AVIF/WebP biçimlerini Cloudflare istek anında üretir. Depoda yalnızca adres ve `src/content/gorseller.json` içindeki boyut kaydı kalır.
 
+### Boru hattıyla eklemek (önerilen)
+
+Görsel dosyaları main'in geçmişine hiç girmez; yalnızca boyut kaydı girer.
+
+1. main'den `gorsel/` ile başlayan bir dal aç (ör. `gorsel/sabah-yuruyusleri`). GitHub'ın web arayüzünden de olur.
+2. Görselleri `gorsel-gelen/<zen|yazilar|projeler>/<kisa-ad>/` altına koy ve dalı it.
+3. **Görseller** iş akışı (`.github/workflows/gorsel.yml`) her dosyayı işler, önbellek başlığıyla R2'ye yükler, başlığın gerçekten yazıldığını doğrular, `gorseller.json` kaydını main'e yazar ve dalı siler.
+4. Yazıya yapıştırılacak satırlar iş akışı çalışmasının özet sayfasındadır. İçerik PR'ına başlamadan önce main'i çek ki kayıt gelsin.
+
+Bir şey ters giderse dal silinmez; düzeltip aynı dala yeniden it. O ana kadar yüklenenlerin kaydı yine de main'e yazılır. Silinen dalın görselleri depoyu klonlayanlara inmez, GitHub da bir süre sonra temizler.
+
+İş akışının ihtiyaç duyduğu ayarlar (Settings → Secrets and variables → Actions):
+
+- Sırlar: `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY`. Panel → R2 → Manage API tokens'tan yalnızca `isrky-gorsel` kovasına **Object Read & Write** izni olan bir anahtar.
+- Değişken: `R2_HESAP_KIMLIGI`, Cloudflare hesap kimliği.
+
+### Kendi makinenden eklemek
+
 ```sh
 bun run gorsel ~/Resimler/tepeler.jpg zen/sabah-yuruyusleri          # yükler, kaydeder
 bun run gorsel ~/Resimler/*.jpg yazilar/yeni-yazi --kuru             # yalnızca ne olacağını gösterir
 bun run gorsel --kullanilmayan                                       # hiçbir yazıda geçmeyen kayıtlar
 ```
 
-Komut her dosyayı döndürür, **üst verisini siler (çekim konumu dahil)**, uzun kenarını 3200px'e indirir, içeriğine göre adlandırır ve yazıya yapıştırılacak satırı basar:
+İki yolda da betik her dosyayı döndürür, **üst verisini siler (çekim konumu dahil)**, uzun kenarını 3200px'e indirir, içeriğine göre adlandırır ve yazıya yapıştırılacak satırı basar:
 
 ```md
 ![Alt metin](https://gorsel.isrky.com/zen/sabah-yuruyusleri/tepeler-1a2b3c4d.jpg 'Altyazı')
@@ -104,7 +122,7 @@ Kodla birlikte durması gereken küçük görseller (şema, ekran görüntüsü)
 
 Bir kerelik kurulum:
 
-1. `isrky.com` Cloudflare hesabında bir alan (zone) olmalı; bu makinede `bunx wrangler login`.
+1. `isrky.com` Cloudflare hesabında bir alan (zone) olmalı; yerelden yükleyeceksen bu makinede `bunx wrangler login`.
 2. `bunx wrangler r2 bucket create isrky-gorsel`
 3. Panel → R2 → `isrky-gorsel` → Settings → Custom Domains → `gorsel.isrky.com` ekle.
 4. Panel → Images → Transformations → `isrky.com` için etkinleştir.

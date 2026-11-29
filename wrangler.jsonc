@@ -22,5 +22,18 @@
 		"required": ["TUZ"]
 	},
 	"workers_dev": true,
-	"preview_urls": true
+	"preview_urls": true,
+	// PR dallarının önizlemeleri (`wrangler preview`) ayrı bir veritabanına yazar; gerçek sayaçlar
+	// etkilenmez. Şema: migrations/ (önizleme veritabanına panelin Console'undan uygulandı).
+	// TUZ önizlemede tanımlı değil; sayaç uçları orada 503 döner, sayfalar normal çalışır.
+	"previews": {
+		"d1_databases": [
+			{
+				"binding": "DB",
+				"database_name": "isrky-onizleme",
+				"database_id": "b9818978-4edd-43c4-9c2b-7aa4f7a3daa4",
+				"migrations_dir": "migrations"
+			}
+		]
+	}
 }

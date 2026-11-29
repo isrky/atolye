@@ -1,0 +1,86 @@
+# Görsel boru hattı. Görseller gorsel/<herhangi-bir-ad> dalına, gorsel-gelen/<bolum>/<kisa-ad>/
+# altına itilir. Bu iş akışı onları işler (döndürme, üst veri silme, küçültme), önbellek başlığıyla
+# R2'ye yükler, yalnızca gorseller.json kaydını main'e yazar ve dalı siler. Görsel dosyaları
+# main'in geçmişine girmez; silinen dalın nesneleri zamanla GitHub'dan da temizlenir.
+# Ayrıntı: README → Görseller.
+name: Görseller
+
+on:
+  push:
+    branches: ['gorsel/**']
+
+permissions:
+  contents: write
+
+# Aynı anda iki dal main'e kayıt yazmaya kalkmasın.
+concurrency:
+  group: gorsel-main
+  cancel-in-progress: false
+
+jobs:
+  yukle:
+    if: github.event.deleted != true
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Görsel dalını al
+        uses: actions/checkout@v4
+
+      - name: main'i ayrı klasöre al
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          path: .ana
+
+      - uses: oven-sh/setup-bun@v2
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: Bağımlılıklar
+        run: bun install --frozen-lockfile
+
+      - name: Ayarları denetle
+        env:
+          HESAP: ${{ vars.R2_HESAP_KIMLIGI }}
+          ANAHTAR: ${{ secrets.R2_ACCESS_KEY_ID }}
+          GIZLI: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+        run: |
+          eksik=0
+          [ -n "$HESAP" ] || { echo "::error::R2_HESAP_KIMLIGI değişkeni tanımlı değil (Settings → Secrets and variables → Actions → Variables)"; eksik=1; }
+          [ -n "$ANAHTAR" ] || { echo "::error::R2_ACCESS_KEY_ID sırrı tanımlı değil"; eksik=1; }
+          [ -n "$GIZLI" ] || { echo "::error::R2_SECRET_ACCESS_KEY sırrı tanımlı değil"; eksik=1; }
+          exit $eksik
+
+      - name: İşle ve R2'ye yükle
+        env:
+          R2_UC_NOKTA: https://${{ vars.R2_HESAP_KIMLIGI }}.r2.cloudflarestorage.com
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          AWS_DEFAULT_REGION: auto
+          # R2, aws CLI'nin yeni varsayılan sağlama toplamlarını her işlemde beklemez.
+          AWS_REQUEST_CHECKSUM_CALCULATION: WHEN_REQUIRED
+          AWS_RESPONSE_CHECKSUM_VALIDATION: WHEN_REQUIRED
+          GORSEL_MANIFEST: ${{ github.workspace }}/.ana/src/content/gorseller.json
+        run: node scripts/gorsel.ts --gelen
+
+      # Yükleme yarıda kalsa bile yüklenenlerin kaydı main'e yazılır; dal yeniden denemek için kalır.
+      - name: Kaydı main'e yaz
+        if: always()
+        working-directory: .ana
+        run: |
+          git diff --quiet -- src/content/gorseller.json && { echo "Yeni kayıt yok."; exit 0; }
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add src/content/gorseller.json
+          # [skip ci]: kayıt tek başına sitede bir şey değiştirmez; yazı bu adresi kullanınca yayına girer.
+          git commit -m "Record images uploaded from ${GITHUB_REF_NAME} [skip ci]"
+          for deneme in 1 2 3 4; do
+            git push origin HEAD:main && exit 0
+            sleep $((deneme * 3))
+            git pull --rebase origin main
+          done
+          exit 1
+
+      - name: Dalı sil
+        run: git push origin --delete "${GITHUB_REF_NAME}"
