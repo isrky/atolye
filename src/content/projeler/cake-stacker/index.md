@@ -17,7 +17,7 @@ sira: 9
 
 Pasta katları sallanan bir kancadan bırakılıyor, ıskalayan kat aşağı düşüyor. Oyunun asıl derdi fizik: kuledeki her kat canlı bir cisim. Hiçbir kat sabitlenmiyor, kuleyi temastan başka bir şey ayakta tutmuyor. Ağırlık merkezi tabanın dışına kayan kule yıkılıyor.
 
-<Sekil src="https://gorsel.isrky.com/projeler/cake-stacker/cake-stacker-ekranlar-62b54036.jpg" alt="Cake Stacker'dan üç ekran: başlık ekranı, on katlık bir kule ve otuz iki katlık bir kulenin ardından oyun sonu tablosu" altyazi="Başlık ekranı, on kat ve otuz iki katta biten bir oyun." />
+<Sekil src="https://gorsel.isrky.com/projeler/cake-stacker/cake-stacker-ekranlar-d12bffb8.jpg" alt="Cake Stacker'dan üç ekran: başlık ekranı, on katlık bir kule ve otuz iki katlık bir kulenin ardından oyun sonu tablosu" altyazi="Başlık ekranı, on kat ve otuz iki katta biten bir oyun." />
 
 ## Neden Rapier2D?
 

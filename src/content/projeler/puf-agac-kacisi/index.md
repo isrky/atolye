@@ -17,7 +17,7 @@ sira: 10
 
 Ağaca tırmanıyorsun, her dalda doğru tarafa dokunman gerekiyor, ayı da hemen arkanda. Oyun önce bir HTML canvas oyunu olarak başladı, sonra Godot 4'e taşındı. Grafiklerin tamamı vektör çizimi olduğu için hafif renderer seçildi; oyun Vulkan desteği olmayan telefonlarda da çalışıyor.
 
-<Sekil src="https://gorsel.isrky.com/projeler/puf-agac-kacisi/puf-ekranlar-00e1a23d.jpg" alt="PUF! oyunundan iki ekran: koyu ağaç gölgeleri önünde PUF! başlığı ve Başla düğmesi; sarı ağaç gövdesinde dala tutunan beyaz karakter ve 'Ayı uzakta' sayacı" altyazi="Oyunun tarayıcıda çalışan ilk sürümü: ana ekran ve tırmanışın başı." />
+<Sekil src="https://gorsel.isrky.com/projeler/puf-agac-kacisi/puf-ekranlar-4dd3cbe8.jpg" alt="PUF! oyunundan iki ekran: koyu ağaç gölgeleri önünde PUF! başlığı ve Başla düğmesi; sarı ağaç gövdesinde dala tutunan beyaz karakter ve 'Ayı uzakta' sayacı" altyazi="Oyunun tarayıcıda çalışan ilk sürümü: ana ekran ve tırmanışın başı." />
 
 ## İçerik
 
