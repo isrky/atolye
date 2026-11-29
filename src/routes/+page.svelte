@@ -25,12 +25,11 @@
 
 	let { data }: PageProps = $props();
 
-	// TODO(İsmail): konumlandırma cümlesini kendi sesinle yeniden yaz.
 	const konumlandirma =
-		'Yazılım mühendisi. Sistemleri parça parça kurar, ölçer ve öğrendiklerini bu tezgahta numaralı defter sayfalarına yazarım.';
+		'Denizli’de tam yığın geliştiriciyim. Gündüzleri şehrin toplu taşıması için yazılım yazıyorum, kalan vakitte kendi projelerimi geliştiriyor, ağ güvenliği ve tersine mühendislikle uğraşıyorum.';
 
-	// TODO(İsmail): şu an üzerinde çalıştığın işi buraya yaz (el yazısı not, kısa tut).
-	const suAn = 'bu sitenin canlı sayaçlarını ve lastik damgalarını cilalıyorum';
+	// El yazısı not: şu an üzerinde çalışılan iş. Kısa tut.
+	const suAn = 'gündüz Denizli’nin otobüsleri, akşam Godot’ta iki küçük oyun';
 
 	const adKelimeleri = site.ad.toLocaleUpperCase('tr-TR').split(' ');
 

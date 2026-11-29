@@ -1,5 +1,4 @@
 // Priz paneli: /baglantilar sayfasındaki bağlantılar.
-// TODO: örnek değerleri gerçek hesaplarınla değiştir.
 export type Baglanti = {
 	ad: string;
 	kullanici: string;
@@ -22,16 +21,16 @@ export const baglantilar: Baglanti[] = [
 		ad: 'GitHub',
 		kullanici: '@isrky',
 		href: 'https://github.com/isrky',
-		aciklama: 'Açık kaynak işler, deneyler ve bu sitenin kaynağı.',
+		aciklama: 'Açık depolarım, deneylerim ve bu sitenin kaynak kodu.',
 		grup: 'kod',
 		ikon: 'git-branch',
 		one: true
 	},
 	{
 		ad: 'LinkedIn',
-		kullanici: 'in/isrky',
-		href: 'https://www.linkedin.com/in/isrky',
-		aciklama: 'İş deneyimi ve özgeçmiş.',
+		kullanici: 'in/ismail-sarıkaya',
+		href: 'https://www.linkedin.com/in/ismail-sar%C4%B1kaya-a637463b3',
+		aciklama: 'İş deneyimim ve özgeçmişim.',
 		grup: 'sosyal',
 		ikon: 'briefcase-business'
 	},
@@ -39,7 +38,7 @@ export const baglantilar: Baglanti[] = [
 		ad: 'E-posta',
 		kullanici: 'merhaba@isrky.com',
 		href: 'mailto:merhaba@isrky.com',
-		aciklama: 'İş birliği, soru ya da sadece merhaba.',
+		aciklama: 'İş teklifi, proje fikri ya da bir soru için.',
 		grup: 'iletisim',
 		ikon: 'mail',
 		one: true
@@ -48,7 +47,7 @@ export const baglantilar: Baglanti[] = [
 		ad: 'RSS',
 		kullanici: '/rss.xml',
 		href: '/rss.xml',
-		aciklama: 'Yeni yazılar okuyucuna düşsün.',
+		aciklama: 'Yeni yazılar RSS okuyucuna gelsin.',
 		grup: 'okuma',
 		ikon: 'rss'
 	}

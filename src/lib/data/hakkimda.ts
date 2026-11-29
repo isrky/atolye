@@ -1,6 +1,5 @@
-// ÖRNEK VERİ — gerçek bilgilerle değiştir
-// /hakkimda sayfası (özgeçmiş) bu dosyadan beslenir. Gerçek içerik girildiğinde `ornek: false` yap;
-// sayfadaki "Örnek içerik" uyarısı kendiliğinden kalkar.
+// /hakkimda sayfası (özgeçmiş) bu dosyadan beslenir.
+// `ornek: true` yapılırsa sayfanın başında "Örnek içerik" uyarısı çıkar.
 
 export type Deneyim = {
 	rol: string;
@@ -12,60 +11,84 @@ export type Deneyim = {
 	ciktilar: string[];
 };
 
-export type BeceriGrubu = { grup: 'Diller' | 'Altyapı' | 'Araçlar'; ogeler: string[] };
+export type BeceriGrubu = { grup: string; ogeler: string[] };
 
 export type Egitim = { okul: string; bolum: string; donem: string };
 
 export const hakkimda = {
-	ornek: true,
-	ozet: 'Arka uç sistemleri, geliştirici araçları ve onları anlatan yazılar üzerine çalışan bir yazılım mühendisi.',
-	durum: 'Yeni iş birliklerine açık',
+	ornek: false,
+	ozet: 'Web uygulamaları, toplu taşıma verisi ve ağ güvenliği üzerine çalışan tam yığın geliştirici.',
+	durum: 'Yeni projelere açık',
+	/** Kimlik plakasındaki "Odak" satırı. */
+	odak: 'Web · harita · güvenlik',
 	calismaDilleri: 'Türkçe, İngilizce',
 	bio: [
-		'Gündüzleri dağıtık sistemlerin sessiz kalması için uğraşıyorum: kuyruklar, sayaçlar, gözlemlenebilirlik. Akşamları aynı problemleri bu tezgahta küçük parçalara ayırıp yazıya döküyorum.',
-		'İyi yazılımın, iyi bir alet gibi elde tutulduğunda anlaşıldığına inanıyorum. Bu yüzden belgelemeyi, ölçmeyi ve sadeleştirmeyi işin kendisi sayıyorum.'
+		'Denizli Büyükşehir Belediyesi Ulaşım A.Ş. bünyesinde tam yığın geliştirici olarak çalışıyorum. Şehrin otobüs ağını Google Haritalar’a taşıdım, günde on binlerce kişinin kullandığı ulaşım portalını SvelteKit ile baştan yazdım ve kurum personelinin kullandığı yönetim panelini kurdum. Bir yandan da lisede son sınıftayım.',
+		'Bu işe biraz alışılmadık bir yoldan geldim. Kendi şehir kartım üzerinde bir güvenlik araştırması yaptım, bulgularımı sorumlu bildirim ilkelerine uyarak ilgili kuruma ilettim ve sistemdeki açığın kurum tarafındaki kısmı giderildi. Bugünkü işim, o süreçte kurduğum temaslardan çıktı.',
+		'İş dışında kendi projelerimi geliştiriyorum: okullardaki etkileşimli tahtalar için bir filo yönetim sistemi, soru çözerek çalışmaya dayalı bir sınav hazırlık sitesi, Godot ile yazdığım mobil oyunlar. Sunucularımı kendim kurup yönetiyorum, bilgisayarımda NixOS kullanıyorum.'
 	],
 	deneyim: [
 		{
-			rol: 'Kıdemli Yazılım Mühendisi',
-			sirket: 'Örnek Şirket A',
-			yer: 'İstanbul · hibrit',
-			baslangic: '2023',
+			rol: 'Tam Yığın Geliştirici',
+			sirket: 'Denizli Büyükşehir Belediyesi Ulaşım A.Ş.',
+			yer: 'Denizli',
+			baslangic: '2026',
 			ciktilar: [
-				'Sipariş kuyruğunu yeniden tasarladı; p95 işlem süresi 1,8 sn’den 420 ms’ye indi.',
-				'Ekip için ortak gözlemlenebilirlik paketini kurdu; olay çözüm süresi yarıya düştü.'
-			]
-		},
-		{
-			rol: 'Yazılım Mühendisi',
-			sirket: 'Örnek Şirket B',
-			yer: 'Uzaktan',
-			baslangic: '2020',
-			bitis: '2023',
-			ciktilar: [
-				'Ödeme servisini monolitten ayırdı; dağıtım sıklığı haftalıktan günlüğe çıktı.',
-				'İç CLI aracını yazdı; yeni geliştiricinin ilk PR süresi 5 günden 2 güne indi.'
-			]
-		},
-		{
-			rol: 'Stajyer → Yazılım Geliştirici',
-			sirket: 'Örnek Şirket C',
-			yer: 'Ankara',
-			baslangic: '2018',
-			bitis: '2020',
-			ciktilar: [
-				'Raporlama panelinin veri katmanını yazdı; gece işleri 3 saatten 40 dakikaya indi.'
+				'Denizli’nin şehir içi otobüs ağını GTFS biçiminde modelleyip Google Transit’e kabul ettirdim. Şehrin bütün hatları, güzergâhları ve sefer saatleri artık Google Haritalar’da görünüyor.',
+				'Günde on binlerce kişinin kullandığı Denizli Ulaşım Portalı’nı SvelteKit ile yeniden yazdım. Görsel tasarım korundu, geçiş hizmet kesilmeden yapıldı.',
+				'Duyurular, dolum noktaları ve vatandaş talepleri için rol tabanlı bir yönetim paneli kurdum. Ofis çalışanı, çağrı merkezi ve yönetici için üç ayrı yetki seviyesi var.',
+				'Canlı araç takibini ve harita altyapısını MapLibre GL JS ile kurdum. Böylece site dış bir coğrafi bilgi sistemine bağımlı olmaktan çıktı.',
+				'KVKK gereği hassas kişisel verilerin tarayıcıya hiç ulaşmaması için bir arka uç (BFF) katmanı yazdım. Uçtan uca ve entegrasyon testlerini Playwright ile hazırladım.',
+				'Durak ekranları için eski bir WebView’ın (Chrome 44, ES5) sınırları içinde çalışan bir kiosk gösterim sistemi geliştirdim.'
 			]
 		}
-	] satisfies Deneyim[],
+	] as Deneyim[],
 	beceriler: [
-		{ grup: 'Diller', ogeler: ['TypeScript', 'Go', 'Python', 'SQL'] },
-		{ grup: 'Altyapı', ogeler: ['PostgreSQL', 'Cloudflare Workers', 'Kafka', 'Docker', 'Nix'] },
-		{ grup: 'Araçlar', ogeler: ['SvelteKit', 'OpenTelemetry', 'Grafana', 'Playwright', 'Git'] }
+		{
+			grup: 'Diller',
+			ogeler: ['TypeScript', 'JavaScript', 'HTML/CSS', 'Go', 'Bash', 'Python (temel)']
+		},
+		{
+			grup: 'Ön yüz',
+			ogeler: ['SvelteKit (Svelte 5)', 'React', 'Vite', 'Tailwind CSS', 'daisyUI']
+		},
+		{
+			grup: 'Arka uç ve veri',
+			ogeler: ['Node.js', 'Bun', 'Hono', 'Fastify', 'PostgreSQL', 'Drizzle ORM', 'Cloudflare D1']
+		},
+		{ grup: 'Harita', ogeler: ['MapLibre GL JS', 'GTFS', 'GeoJSON', 'RAPTOR'] },
+		{
+			grup: 'Altyapı',
+			ogeler: [
+				'Cloudflare Workers',
+				'Docker',
+				'Nginx',
+				'Caddy',
+				'Oracle Cloud',
+				'NixOS',
+				'GitHub Actions'
+			]
+		},
+		{
+			grup: 'Güvenlik',
+			ogeler: [
+				'Ağ güvenliği',
+				'TLS ve DPI analizi',
+				'WireGuard',
+				'NFC/RFID (MIFARE)',
+				'Tersine mühendislik',
+				'Sorumlu bildirim'
+			]
+		},
+		{ grup: 'Test', ogeler: ['Playwright', 'Vitest', 'Testing Library'] }
 	] satisfies BeceriGrubu[],
 	egitim: [
-		{ okul: 'Örnek Üniversitesi', bolum: 'Bilgisayar Mühendisliği, Lisans', donem: '2014 – 2018' }
+		{
+			okul: 'Denizli Durmuş Ali Çoban Anadolu Lisesi',
+			bolum: 'Lise, son sınıf',
+			donem: '2023 – 2027'
+		}
 	] satisfies Egitim[],
-	// TODO: static/cv.pdf eklenince `hazir: true` yap.
+	// static/cv.pdf eklenince `hazir: true` yap. Telefon numarası olmayan bir sürüm koy.
 	cv: { href: '/cv.pdf', hazir: false }
 };

@@ -1,24 +1,24 @@
 ---
 baslik: isrky.com
-ozet: Bu site. Markdown'dan beslenen, canlı damgalı, plan modlu kişisel atölye.
+ozet: Bu site. Markdown dosyalarından beslenen, Cloudflare üzerinde çalışan kişisel atölyem.
 rol: Tasarım ve geliştirme
 yigin: [SvelteKit, Svelte 5, mdsvex, daisyUI, Cloudflare Workers, D1]
 yil: 2026
 durum: devam
-baglantilar: { kaynak: "https://github.com/isrky/mypage", canli: "https://isrky.com" }
-one_cikan: true
-sira: 1
+baglantilar: { kaynak: "https://github.com/isrky/atolye", canli: "https://isrky.com" }
+sira: 5
 ---
 
 ## Problem
 
-Kişisel siteler ya boş bir şablon ya da yönetmesi yorucu bir CMS. İstenen: depoda yaşayan, git ile yönetilen ama canlı hissettiren bir yer.
+Hazır şablonlar bana göre değildi, bir içerik yönetim sistemiyle uğraşmak da istemedim. Depoda duran, git ile yönetilen ama ziyaret edildiğinde canlı hissettiren bir yer istiyordum.
 
 ## Yaklaşım
 
-- Her yazı ve proje bir markdown dosyası; ön bilgi derleme anında doğrulanıyor.
+- Her yazı ve proje bir Markdown dosyası; ön bilgi derleme anında doğrulanıyor.
 - Sayfalar derleme anında üretiliyor, Worker yalnızca sayaç API'sini çalıştırıyor.
-- Tasarım dili: Neubrutalist bir mühendis tezgahı.
+- Görüntülenme sayaçları ve damgalar Cloudflare D1'de tutuluyor; ham IP adresi saklanmıyor.
+- Tasarım dili: neobrütalist bir mühendis tezgâhı.
 
 ## Sonuç
 
