@@ -10,11 +10,23 @@ one_cikan: true
 sira: 2
 ---
 
+<script>
+	import { Diyagram } from '#lib/markdown/index.ts';
+
+	const gtfs = `flowchart LR
+  hat["Hatlar, duraklar, güzergâhlar"] --> paket["GTFS paketi"]
+  sefer["Sefer saatleri"] --> paket
+  paket -- "doğrulama ve kabul" --> gt["Google Transit"]
+  gt --> gm["Google Haritalar'da yol tarifi"]`;
+</script>
+
 Bu, Denizli Büyükşehir Belediyesi Ulaşım A.Ş.'deki işimin bir özeti. Kuruma ait altyapı ve güvenlik ayrıntılarını bilerek dışarıda bıraktım.
 
 ## Google Haritalar
 
 Denizli'nin şehir içi otobüs ağını GTFS (General Transit Feed Specification) biçiminde modelledim ve Google Transit'e kabul ettirdim. Şehrin bütün hatları, güzergâhları ve sefer saatleri artık Google Haritalar'da görünüyor.
+
+<Diyagram kod={gtfs} baslik="Şehrin otobüs verisinin Google Haritalar'a yolu" />
 
 ## Portalın yeniden yazımı
 

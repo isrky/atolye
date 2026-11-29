@@ -10,6 +10,12 @@ one_cikan: true
 sira: 4
 ---
 
+<script>
+	import { Sekil } from '#lib/markdown/index.ts';
+	import anaSayfa from './seyyah-ana-sayfa.jpg?enhanced';
+	import ders from './seyyah-ders.jpg?enhanced';
+</script>
+
 ## Problem
 
 Sınava hazırlanan öğrencilerin çoğu konu anlatımını tekrar tekrar okur. Okumak tanıdıklık hissi verir, ama bilginin sınavda hatırlanıp hatırlanmayacağını göstermez.
@@ -20,6 +26,8 @@ Sınava hazırlanan öğrencilerin çoğu konu anlatımını tekrar tekrar okur.
 
 Seyyah'ta şu an 18 kurs ve 140'tan fazla ders var. Bunlara ek olarak kurs bazında soru bankaları, iki çıkmış sınav ve gerçek sınavdaki ağırlıklara göre karışan 100 soruluk süreli denemeler bulunuyor.
 
+<Sekil src={anaSayfa} alt="Seyyah'ın ana sayfası: solda 'Anadolu'yu anlatmadan önce çözerek öğren' başlığı, sağda beş şıklı bir deneme sorusu, altta İstanbul'dan Kapadokya'ya uzanan kalem çizimi bir panorama" altyazi="Seyyah'ın ana sayfası. Ziyaretçi daha ilk ekranda bir soru çözüyor." />
+
 ## Yaklaşım
 
 İki tekniğe dayanıyor: geri çağırma (bilgiyi okumak yerine hatırlamaya çalışmak) ve aralıklı tekrar (tekrarları günlere yaymak).
@@ -28,6 +36,8 @@ Seyyah'ta şu an 18 kurs ve 140'tan fazla ders var. Bunlara ek olarak kurs bazı
 - **Güven işaretleme:** Her cevapla birlikte "Eminim" ya da "Tahmin ediyorum" seçiliyor. Yanlışlar ve tahminle bulunan doğrular hata defterine düşüyor.
 - **Aralıklı tekrar:** Beş kutulu bir Leitner sistemi. Kutuların aralıkları 1, 2, 4, 8 ve 16 gün.
 - **Kaynak denetimi:** Sorular ve dersler kaynak gösteriyor. Sınavın kullandığı yazımlardan farklı bir yazım ya da şıkkı harfle anan bir açıklama derlemeyi durduruyor.
+
+<Sekil src={ders} alt="Seyyah'ta 'Grek tapınağı, plan tipleri ve sütun düzenleri' dersi: ilerleme çubuğu, ilk bölüm ve sağ kenarda el yazısıyla dersin hedefleri" altyazi="Bir ders sayfası. Hedefler kenarda el yazısıyla duruyor, bölümler soru çözüldükçe açılıyor." />
 
 ## Mimari
 

@@ -10,6 +10,18 @@ one_cikan: true
 sira: 1
 ---
 
+<script>
+	import { Diyagram } from '#lib/markdown/index.ts';
+
+	const mimari = `flowchart LR
+  ajan["Ajan (Go)<br/>her tahtada"] -- "WebSocket, Ed25519" --> gecit["Ağ geçidi (Bun)"]
+  gecit --> db[("PostgreSQL + TimescaleDB")]
+  konsol["Web konsolu (SvelteKit)"] --> db
+  db -- "LISTEN/NOTIFY" --> konsol
+  gecit -- "uyarı" --> bildirim["E-posta, Telegram, webhook"]
+  konsol -- "Server-Sent Events" --> tarayici["Bilgi işlem ekibi"]`;
+</script>
+
 ## Problem
 
 Bir okulda onlarca, bir ilçede yüzlerce etkileşimli tahta var. Pardus ETAP ile çalışan bu tahtalardan biri bozulduğunda bilgi işlem ekibi genellikle durumu öğretmenin şikâyetiyle öğreniyor, sonra da sınıfa gidip sorunu yerinde çözmek zorunda kalıyor.
@@ -19,6 +31,8 @@ Bir okulda onlarca, bir ilçede yüzlerce etkileşimli tahta var. Pardus ETAP il
 Tebeşir'in web konsolu her tahtanın anlık durumunu gösteriyor. Tek bir tahtaya ya da bir okulun bütün tahtalarına aynı anda komut gönderilebiliyor, yazılımlar güncel tutulabiliyor, bir sorun öğretmen fark etmeden uyarı olarak geliyor ve tahtanın ekranı tarayıcıdan uzaktan açılabiliyor.
 
 Sistem dört parçadan oluşuyor:
+
+<Diyagram kod={mimari} baslik="Tebeşir'in parçaları ve aralarındaki bağlantılar" />
 
 - **Ajan (Go):** Tahtaya `.deb` paketi olarak kuruluyor. Sunucuya kendisi bağlandığı için okulun NAT arkasında da çalışıyor. Telemetri ve envanter gönderiyor, imzalı komutları ve güncellemeleri uyguluyor.
 - **Ağ geçidi (Bun):** Bütün ajan bağlantılarını WebSocket üzerinden yönetiyor. Ed25519 ile kimlik doğrulama, komut iletimi, uzak masaüstü aktarımı ve uyarı motoru burada.

@@ -9,9 +9,24 @@ baglantilar: {}
 sira: 6
 ---
 
+<script>
+	import { Diyagram } from '#lib/markdown/index.ts';
+
+	const akis = `flowchart LR
+  kaynak["Belediyenin toplu taşıma veri servisi"] -- "düzenli eşitleme" --> db[("PostgreSQL + PostGIS")]
+  kaynak -- "canlı konumlar" --> redis[("Redis")]
+  db --> grafik["Bellekteki ulaşım ağı"]
+  grafik --> motor["McRAPTOR"]
+  gh["GraphHopper (yürüme)"] --> motor
+  motor --> yanit["Aktarmalı yolculuk seçenekleri"]
+  redis --> yanit`;
+</script>
+
 ## Ne yapıyor?
 
 Servis, belediyenin toplu taşıma veri servisiyle entegre çalışıyor: hat, durak, sefer ve canlı araç bilgilerini düzenli aralıklarla alıyor, bu verilerden bellekte bir ulaşım ağı grafiği kuruyor. Bir yolculuk sorulduğunda kalkış saatine, en fazla aktarma sayısına ve yürüme mesafesine göre seçenekler döndürüyor. Her otobüs bacağına canlı varış bilgisi ekleniyor.
+
+<Diyagram kod={akis} baslik="Verinin servisten yolculuk önerisine yolu" />
 
 ## Yönlendirme motoru
 

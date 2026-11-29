@@ -24,7 +24,7 @@ export const hakkimda = {
 	calismaDilleri: 'Türkçe, İngilizce',
 	bio: [
 		'Denizli Büyükşehir Belediyesi Ulaşım A.Ş. bünyesinde tam yığın geliştirici olarak çalışıyorum. Şehrin otobüs ağını Google Haritalar’a taşıdım, günde on binlerce kişinin kullandığı ulaşım portalını SvelteKit ile baştan yazdım ve kurum personelinin kullandığı yönetim panelini kurdum. Bir yandan da lisede son sınıftayım.',
-		'Bu işe biraz alışılmadık bir yoldan geldim. Kendi şehir kartım üzerinde bir güvenlik araştırması yaptım, bulduğum zafiyeti sorumlu bildirim ilkelerine uyarak ilgili kuruma ilettim ve zafiyet giderildi. Bugünkü işim, o süreçte kurduğum temaslardan çıktı.',
+		'Bu işe biraz alışılmadık bir yoldan geldim. Kendi şehir kartım üzerinde bir güvenlik araştırması yaptım, bulgularımı sorumlu bildirim ilkelerine uyarak ilgili kuruma ilettim ve sistemdeki açığın kurum tarafındaki kısmı giderildi. Bugünkü işim, o süreçte kurduğum temaslardan çıktı.',
 		'İş dışında kendi projelerimi geliştiriyorum: okullardaki etkileşimli tahtalar için bir filo yönetim sistemi, soru çözerek çalışmaya dayalı bir sınav hazırlık sitesi, Godot ile yazdığım mobil oyunlar. Sunucularımı kendim kurup yönetiyorum, bilgisayarımda NixOS kullanıyorum.'
 	],
 	deneyim: [

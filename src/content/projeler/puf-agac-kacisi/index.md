@@ -9,9 +9,16 @@ baglantilar: {}
 sira: 10
 ---
 
+<script>
+	import { Sekil } from '#lib/markdown/index.ts';
+	import ekranlar from './ekranlar.jpg?enhanced';
+</script>
+
 ## Fikir
 
 Ağaca tırmanıyorsun, her dalda doğru tarafa dokunman gerekiyor, ayı da hemen arkanda. Oyun önce bir HTML canvas oyunu olarak başladı, sonra Godot 4'e taşındı. Grafiklerin tamamı vektör çizimi olduğu için hafif renderer seçildi; oyun Vulkan desteği olmayan telefonlarda da çalışıyor.
+
+<Sekil src={ekranlar} alt="PUF! oyunundan iki ekran: koyu ağaç gölgeleri önünde PUF! başlığı ve Başla düğmesi; sarı ağaç gövdesinde dala tutunan beyaz karakter ve 'Ayı uzakta' sayacı" altyazi="Oyunun tarayıcıda çalışan ilk sürümü: ana ekran ve tırmanışın başı." />
 
 ## İçerik
 
