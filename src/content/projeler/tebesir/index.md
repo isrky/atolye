@@ -12,7 +12,7 @@ sira: 1
 ---
 
 <script>
-	import { Diyagram } from '#lib/markdown/index.ts';
+	import { Diyagram, Sekil } from '#lib/markdown/index.ts';
 
 	const mimari = `flowchart LR
   ajan["Ajan (Go)<br/>her tahtada"] -- "WebSocket, Ed25519" --> gecit["Ağ geçidi (Bun)"]
@@ -38,6 +38,10 @@ Sistem dört parçadan oluşuyor:
 - **Ajan (Go):** Tahtaya `.deb` paketi olarak kuruluyor. Sunucuya kendisi bağlandığı için okulun NAT arkasında da çalışıyor. Telemetri ve envanter gönderiyor, imzalı komutları ve güncellemeleri uyguluyor.
 - **Ağ geçidi (Bun):** Bütün ajan bağlantılarını WebSocket üzerinden yönetiyor. Ed25519 ile kimlik doğrulama, komut iletimi, uzak masaüstü aktarımı ve uyarı motoru burada.
 - **Web konsolu (SvelteKit):** Türkçe ve İngilizce arayüz, rol tabanlı yetkilendirme, canlı güncellemeler için Server-Sent Events.
+
+<Sekil src="https://gorsel.isrky.com/projeler/tebesir/tahta-ayrintisi-f035a60b.png" alt="Tebeşir konsolunda 9-A tahtasının ayrıntı sayfası: işlemci, bellek, disk ve sıcaklık göstergeleri, son altı saatin kaynak kullanımı grafiği, ekran kilitleme ve ses düzeyi gibi hızlı işlemler ve tahtanın ekran görüntüsü" altyazi="Bir tahtanın ayrıntı sayfası (deneme verisiyle). Kaynak kullanımı, hızlı işlemler ve anlık ekran görüntüsü aynı yerde." />
+
+<Sekil src="https://gorsel.isrky.com/projeler/tebesir/okul-binasi-f3019090.png" alt="Tebeşir konsolunda bir okulun bina görünümü: A Blok'un katları ve sınıfları, her sınıfın tahtası çevrimiçi, derste ya da çevrimdışı olarak işaretli; sağda okul bilgileri ve tahta grupları" altyazi="Okul görünümü (deneme verisiyle). Tahtalar bina, kat ve sınıfa göre yerleşiyor, durumları bir bakışta görülüyor." />
 - **Veritabanı:** PostgreSQL ve TimescaleDB. Konsol ile ağ geçidi `LISTEN/NOTIFY` üzerinden haberleşiyor.
 
 ## Güvenlik

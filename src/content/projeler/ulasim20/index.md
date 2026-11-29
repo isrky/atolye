@@ -11,7 +11,7 @@ sira: 3
 ---
 
 <script>
-	import { Diyagram } from '#lib/markdown/index.ts';
+	import { Diyagram, Sekil } from '#lib/markdown/index.ts';
 
 	const mimari = `flowchart LR
   web["Web (React, Vite)"] --> api["API (Hono, Cloudflare Workers)"]
@@ -24,6 +24,8 @@ sira: 3
 ## Ne yapıyor?
 
 Resmî portaldan bağımsız, kamuya açık verilerle çalışan bir ulaşım uygulaması. Canlı otobüs takibi, durak ve hat bilgisi, aktarmalı yolculuk planlama, kart bakiyesi sorgulama ve nöbetçi eczaneler aynı yerde. Web sürümü Cloudflare üzerinde yayında. Aynı kod tabanı Capacitor ile Android uygulamasına da paketleniyor.
+
+<Sekil src="https://gorsel.isrky.com/projeler/ulasim20/ulasim20-mobil-ef0d23c8.jpg" alt="ulasim20.com'un telefondaki üç ekranı: hat ve durak arama kutusuyla ana sayfa, Kampüs'ten Bayramyeri Meydanı'na aktarmasız bir rota ve 320 numaralı hattın durak listesi" altyazi="Telefonda ana sayfa, yolculuk planlama ve 320 numaralı hattın durakları." />
 
 ## Nasıl kurulu?
 
