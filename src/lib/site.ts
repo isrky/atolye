@@ -18,7 +18,7 @@ export const site = {
 	depo: 'https://github.com/isrky/atolye',
 	sosyal: {
 		github: 'https://github.com/isrky',
-		linkedin: 'https://www.linkedin.com/in/ismail-sar%C4%B1kaya-a637463b3'
+		linkedin: 'https://www.linkedin.com/in/isrky'
 	}
 } as const;
 

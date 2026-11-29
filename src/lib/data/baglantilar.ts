@@ -28,8 +28,8 @@ export const baglantilar: Baglanti[] = [
 	},
 	{
 		ad: 'LinkedIn',
-		kullanici: 'in/ismail-sarıkaya',
-		href: 'https://www.linkedin.com/in/ismail-sar%C4%B1kaya-a637463b3',
+		kullanici: 'in/isrky',
+		href: 'https://www.linkedin.com/in/isrky',
 		aciklama: 'İş deneyimim ve özgeçmişim.',
 		grup: 'sosyal',
 		ikon: 'briefcase-business'
