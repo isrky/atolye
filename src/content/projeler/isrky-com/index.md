@@ -9,9 +9,15 @@ baglantilar: { kaynak: "https://github.com/isrky/atolye", canli: "https://isrky.
 sira: 5
 ---
 
+<script>
+	import { Sekil } from '#lib/markdown/index.ts';
+</script>
+
 ## Problem
 
 Hazır şablonlar bana göre değildi, bir içerik yönetim sistemiyle uğraşmak da istemedim. Depoda duran, git ile yönetilen ama ziyaret edildiğinde canlı hissettiren bir yer istiyordum.
+
+<Sekil src="https://gorsel.isrky.com/projeler/isrky-com/isrky-com-ana-sayfa-0e949520.jpg" alt="isrky.com'un ana sayfası: koyu kareli zemin üzerinde büyük harflerle İsmail Sarıkaya, sarı bir yapışkan notta 'şu an: gündüz Denizli'nin otobüsleri, akşam Godot'ta iki küçük oyun' yazısı ve defter ile tezgâh sayaçları" altyazi="Sitenin ana sayfası, gece temasıyla." />
 
 ## Yaklaşım
 

@@ -11,7 +11,7 @@ sira: 2
 ---
 
 <script>
-	import { Diyagram } from '#lib/markdown/index.ts';
+	import { Diyagram, Sekil } from '#lib/markdown/index.ts';
 
 	const gtfs = `flowchart LR
   hat["Hatlar, duraklar, güzergâhlar"] --> paket["GTFS paketi"]
@@ -28,11 +28,17 @@ Denizli'nin şehir içi otobüs ağını GTFS (General Transit Feed Specificatio
 
 <Diyagram kod={gtfs} baslik="Şehrin otobüs verisinin Google Haritalar'a yolu" />
 
+<Sekil src="https://gorsel.isrky.com/projeler/ulasim-portali/google-haritalar-toplu-tasima-9260a7e6.jpg" alt="Google Haritalar'da Pamukkale Üniversitesi'nden Denizli Şehir Hastanesi'ne toplu taşıma tarifi: solda 930, 910 ve 320 numaralı otobüslerle seçenekler, sağda haritada güzergâhlar" altyazi="Google Haritalar'da Denizli için toplu taşıma tarifi. Hatlar ve sefer saatleri bu GTFS verisinden geliyor." />
+
 ## Portalın yeniden yazımı
+
+<Sekil src="https://gorsel.isrky.com/projeler/ulasim-portali/portal-ana-sayfa-b4e9bbd6.jpg" alt="Denizli Ulaşım Portalı'nın ana sayfası: göl manzaralı arka plan üzerinde hat veya durak arama kutusu, altında Akıllı Durak, Favorilerim ve Kalkış Saatleri kısayolları ile duyurular" altyazi="Portalın ana sayfası. Görünüm vatandaşların alıştığı hâliyle kaldı, arkasındaki her şey yeniden yazıldı." />
 
 Vatandaşların alıştığı görünümü koruyarak portalın arkasındaki altyapıyı SvelteKit ile baştan yazdım. Geçiş hizmet kesilmeden yapıldı. Arama motorlarında kayıtlı eski adreslerin ve belediyenin mobil uygulamasından açılan ekranların yeni sistemde de çalışması için gerçek kullanım kayıtlarına bakıp eksik kalan adresleri tamamladım.
 
 Eski harita sisteminin yerine MapLibre GL JS ile yeni bir harita altyapısı kurdum. Güzergâhlar gidiş ve dönüş yönüyle, duraklar ve araçların anlık konumu tek haritada görünüyor. Garajda bekleyen ya da güzergâh dışındaki araçlar eleniyor.
+
+<Sekil src="https://gorsel.isrky.com/projeler/ulasim-portali/portal-hat-haritasi-9384f946.jpg" alt="Portalın canlı haritasında 320 numaralı hattın güzergâhı: gidiş mavi, dönüş kırmızı çizgiyle, duraklar D işaretiyle Denizli haritası üzerinde" altyazi="320 numaralı hattın gidiş ve dönüş güzergâhı, MapLibre GL JS ile çizilen yeni haritada." />
 
 Bakiye sorgulama ve yükleme sayfalarını yeniledim, NFC ile kart numarasının otomatik okunmasını ekledim. Talep ve şikâyet formuna takip numarası ve durum sorgulama geldi. Durak ekranları için de eski bir WebView'ın (Chrome 44, ES5) sınırları içinde çalışan bir kiosk gösterim sistemi yazdım.
 
