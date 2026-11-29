@@ -10,15 +10,15 @@ export const site = {
 		/** Sayfada sunulan genişlikler; her biri ayda bir "benzersiz dönüşüm" sayılır. */
 		genislikler: [640, 1280, 2000]
 	},
-	unvan: 'Yazılım Mühendisi',
-	aciklama: 'İsmail Sarıkaya’nın atölyesi: yazılım üzerine yazılar, projeler ve bağlantılar.',
-	// TODO: gerçek değerlerle güncelle
-	konum: 'İstanbul',
+	unvan: 'Yazılım Geliştirici',
+	aciklama:
+		'Denizli’de yaşayan tam yığın geliştirici ve güvenlik araştırmacısı İsmail Sarıkaya’nın atölyesi: projeler, yazılar ve bağlantılar.',
+	konum: 'Denizli',
 	eposta: 'merhaba@isrky.com',
-	depo: 'https://github.com/isrky/mypage',
+	depo: 'https://github.com/isrky/atolye',
 	sosyal: {
 		github: 'https://github.com/isrky',
-		linkedin: 'https://www.linkedin.com/in/isrky'
+		linkedin: 'https://www.linkedin.com/in/ismail-sar%C4%B1kaya-a637463b3'
 	}
 } as const;
 

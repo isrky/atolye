@@ -4,9 +4,6 @@
 	import { site } from '#lib/site.ts';
 	import { PLAN } from '#lib/ui/tercihler.svelte.ts';
 
-	const yilSayisi =
-		new Date().getFullYear() -
-		Number(hakkimda.deneyim.at(-1)?.baslangic ?? new Date().getFullYear());
 	const iki = (n: number) => String(n).padStart(2, '0');
 </script>
 
@@ -87,9 +84,9 @@
 			<dt
 				class="border-b-2 border-base-content bg-neutral px-4 py-2 font-bold text-neutral-content uppercase"
 			>
-				Deneyim
+				Odak
 			</dt>
-			<dd class="border-b-2 border-base-content px-4 py-2 tabular-nums">{yilSayisi}+ yıl</dd>
+			<dd class="border-b-2 border-base-content px-4 py-2">{hakkimda.odak}</dd>
 			<dt class="bg-neutral px-4 py-2 font-bold text-neutral-content uppercase">Dil</dt>
 			<dd class="px-4 py-2">{hakkimda.calismaDilleri}</dd>
 		</dl>
@@ -192,8 +189,8 @@
 				Tezgahta yer var. Ne kuruyoruz?
 			</h2>
 			<p class="mt-3 max-w-xl leading-relaxed text-neutral-content/85">
-				İş birliği, danışmanlık ya da bir yazıya itiraz: e-postayla yazman yeterli, genelde iki iş
-				günü içinde dönerim.
+				Bir iş teklifin, birlikte geliştirmek istediğin bir proje ya da bir yazıma itirazın varsa
+				e-postayla yazman yeterli.
 			</p>
 		</div>
 		<div class="flex flex-col gap-3 font-mono text-sm lg:col-span-5 lg:items-end">
