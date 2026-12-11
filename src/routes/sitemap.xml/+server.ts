@@ -1,5 +1,12 @@
 import { gezinti, site } from '#lib/site.ts';
-import { projeler, tumEtiketler, tumSeriler, yazilar, zenYazilari } from '#lib/server/icerik.ts';
+import {
+	dizinlenenEtiket,
+	projeler,
+	tumEtiketler,
+	tumSeriler,
+	yazilar,
+	zenYazilari
+} from '#lib/server/icerik.ts';
 
 export const prerender = true;
 
@@ -8,7 +15,7 @@ export function GET() {
 		...gezinti.map((g) => g.href),
 		...yazilar.map((y) => y.yol),
 		...projeler.map((p) => `/projeler/${p.slug}`),
-		...tumEtiketler.map((e) => `/yazilar/etiket/${e.slug}`),
+		...tumEtiketler.filter(dizinlenenEtiket).map((e) => `/yazilar/etiket/${e.slug}`),
 		...tumSeriler.map((s) => `/yazilar/seri/${s.slug}`),
 		'/zen',
 		...zenYazilari.map((z) => z.yol)
