@@ -18,6 +18,7 @@
 
 <svelte:head>
 	<title>Defter — {site.ad}</title>
+	<link rel="canonical" href="{site.url}/yazilar" />
 	<meta
 		name="description"
 		content="{site.ad}’nın numaralı defter sayfaları: yazılım, kurulumlar, hatalar ve kararlar üzerine yazılar."

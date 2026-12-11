@@ -34,6 +34,7 @@
 		content="{site.ad} nerede: GitHub, LinkedIn, e-posta ve RSS tek bir priz panelinde."
 	/>
 	<meta property="og:title" content="Bağlantılar — {site.ad}" />
+	<link rel="canonical" href="{site.url}/baglantilar" />
 </svelte:head>
 
 <div class="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">

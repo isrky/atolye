@@ -14,6 +14,12 @@
 
 <svelte:head>
 	<title>#{data.etiket.ad} — Defter — {site.ad}</title>
+	{#if data.dizinlensin}
+		<link rel="canonical" href="{site.url}/yazilar/etiket/{data.etiket.slug}" />
+	{:else}
+		<!-- Tek yazılık etiket sayfaları aynı yazıyı listeler, kopya sayılmasınlar diye dizine girmez. -->
+		<meta name="robots" content="noindex, follow" />
+	{/if}
 	<meta
 		name="description"
 		content="{site.ad}’nın defterinde #{data.etiket.ad} etiketli {data.yazilar.length} sayfa."

@@ -14,6 +14,7 @@
 		content="{site.ad}: {hakkimda.ozet} Deneyim, beceriler, eğitim ve iletişim."
 	/>
 	<meta property="og:title" content="Hakkımda — {site.ad}" />
+	<link rel="canonical" href="{site.url}/hakkimda" />
 </svelte:head>
 
 <div class="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">

@@ -16,6 +16,7 @@
 
 <svelte:head>
 	<title>{data.seri.ad} serisi — Defter — {site.ad}</title>
+	<link rel="canonical" href="{site.url}/yazilar/seri/{data.seri.slug}" />
 	<meta
 		name="description"
 		content="{site.ad}’nın defterinde {bolumler.length} bölümlük “{data.seri

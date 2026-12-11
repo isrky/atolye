@@ -32,6 +32,13 @@ export const zenYazilari: ZenYazisi[] = zenDerle(zenMetalari, dev);
 export const tumEtiketler = etiketler(yazilar);
 export const tumSeriler = seriler(yazilar);
 
+/**
+ * Arama motorlarının dizinine girecek etiket sayfaları: en az bu kadar yazısı olanlar.
+ * Tek yazılık etiket sayfaları aynı tek yazıyı listeler; Google onları birbirinin kopyası sayıyordu.
+ */
+export const ETIKET_DIZIN_ESIGI = 2;
+export const dizinlenenEtiket = (e: { sayi: number }) => e.sayi >= ETIKET_DIZIN_ESIGI;
+
 /** Adres parçasıyla (yz-003) yazı bulur. */
 export const yaziBul = (kimlik: string) => yazilar.find((y) => y.kimlik === kimlik);
 export const zenBul = (slug: string) => zenYazilari.find((z) => z.slug === slug);
